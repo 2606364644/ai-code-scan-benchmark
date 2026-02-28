@@ -1,0 +1,16 @@
+{
+    "name": "benchmark/php-path-traversal-01-basic",
+    "description": "Path Traversal Test Case 01 - Basic",
+    "type": "project",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

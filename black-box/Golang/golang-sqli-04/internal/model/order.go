@@ -23,22 +23,14 @@ type OrderUpdateRequest struct {
 	Condition string            `json:"condition" form:"condition"`
 }
 
-// OrderDeleteRequest represents order deletion parameters
-type OrderDeleteRequest struct {
-	Condition string `json:"condition" form:"condition"`
-	Reason    string `json:"reason" form:"reason"`
-}
-
-// OrderBatchRequest represents batch operation parameters
-type OrderBatchRequest struct {
-	Operation string            `json:"operation"` // update, delete, archive
-	Filters   map[string]string `json:"filters"`
-	Updates   map[string]string `json:"updates"`
-}
-
-// OrderStatusRequest represents status change request
-type OrderStatusRequest struct {
-	OrderIDs  string `json:"order_ids" form:"order_ids"` // Comma-separated IDs
-	NewStatus string `json:"new_status" form:"new_status"`
-	Condition string `json:"condition" form:"condition"`
+// OrderCreateRequest represents order creation parameters
+// Numeric fields kept as strings to expose injection surface through bypassed regex
+type OrderCreateRequest struct {
+	OrderNumber string `json:"order_number"`
+	CustomerID  string `json:"customer_id"`   // Validated as numeric by regex (flawed: no end anchor)
+	ProductName string `json:"product_name"`
+	Quantity    string `json:"quantity"`       // Validated as numeric by regex (flawed: no end anchor)
+	TotalAmount string `json:"total_amount"`   // Not validated
+	Status      string `json:"status"`
+	PaymentType string `json:"payment_type"`
 }

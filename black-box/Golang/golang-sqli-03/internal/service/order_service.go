@@ -51,3 +51,24 @@ func (os *OrderService) UpdateOrder(req *model.OrderUpdateRequest) (int64, error
 	// Pass unsanitized parameters to repository
 	return os.orderRepo.UpdateOrder(setClause, whereClause)
 }
+
+// DeleteOrder deletes orders matching a condition
+// PROPAGATION: Passes unsanitized condition to repository
+func (os *OrderService) DeleteOrder(condition string) (int64, error) {
+	// Pass unsanitized condition directly to repository - NO VALIDATION
+	return os.orderRepo.DeleteOrder(condition)
+}
+
+// DeleteMultiple deletes multiple orders by comma-separated ID list
+// PROPAGATION: Passes unsanitized IDs to repository
+func (os *OrderService) DeleteMultiple(ids string) (int64, error) {
+	// Pass unsanitized IDs directly to repository - NO VALIDATION
+	return os.orderRepo.DeleteMultiple(ids)
+}
+
+// CreateOrder inserts a new order record
+// PROPAGATION: Passes unsanitized order data to repository
+func (os *OrderService) CreateOrder(req *model.OrderCreateRequest) (int64, error) {
+	// Pass unsanitized order data directly to repository - NO VALIDATION
+	return os.orderRepo.InsertOrder(req)
+}

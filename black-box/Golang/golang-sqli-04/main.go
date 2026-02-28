@@ -11,14 +11,14 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 )
 
-// INCOMPLETE PROTECTION - SQL Injection via db.Exec() with insufficient filtering
-// This test case demonstrates SQL injection despite having some basic protection
+// INCOMPLETE PROTECTION - SQL Injection via db.Exec() with flawed regex validation
+// This test case demonstrates SQL injection despite having regex-based input validation
+// PROTECTION APPROACH: Regex pattern matching (different from SQLInjection02's keyword blacklist)
 // PROTECTION WEAKNESSES:
-// 1. Only filters lowercase keywords (can bypass with uppercase)
-// 2. Only removes some special chars (missing many others)
-// 3. Only validates some parameters (others are unchecked)
-// 4. Uses regex that only checks partial strings
-// 5. Whitelist validation incomplete (doesn't validate values)
+// 1. Regex patterns are case-sensitive (bypass with uppercase SQL keywords)
+// 2. Regex only validates format, not semantic safety (e.g. numeric ID check passes "1 OR 1=1")
+// 3. Field name regex allows injection via unescaped special chars in values
+// 4. Condition regex anchored incorrectly - partial match allows suffix injection
 func main() {
 	// Initialize database connection
 	db, err := sql.Open("mysql", "root:password@tcp(127.0.0.1:3306)/testdb?charset=utf8mb4&parseTime=True&loc=Local")
@@ -35,24 +35,24 @@ func main() {
 	// Setup Gin router
 	router := gin.Default()
 
-	// API routes - Single entry point with incomplete protection
+	// API routes
 	api := router.Group("/api")
 	{
 		orders := api.Group("/orders")
 		{
-			// VULNERABLE ENDPOINT - Single source point
-			// Still vulnerable despite having partial validation
-			orders.PUT("/update", orderController.UpdateOrder) // PARTIAL: Only validates condition
+			orders.PUT("/update", orderController.UpdateOrder)         // PARTIAL: regex on order_id only
+			orders.DELETE("/delete", orderController.DeleteOrder)      // PARTIAL: regex rejects obvious patterns but bypassable
+			orders.DELETE("/multiple", orderController.DeleteMultiple) // PARTIAL: regex format check bypassable
+			orders.POST("/create", orderController.CreateOrder)        // PARTIAL: field-level regex, values unchecked
 		}
 	}
 
 	log.Println("Server starting on :8080...")
-	log.Println("⚠️  WARNING: This application contains intentional SQL injection vulnerabilities for testing purposes")
-	log.Println("⚠️  PROTECTION: Has basic filtering but INCOMPLETE and BYPASSABLE")
-	log.Println("⚠️  Common bypasses:")
-	log.Println("    - Uppercase keywords: SELECT instead of select")
-	log.Println("    - SQL comments: SEL/**/ECT")
-	log.Println("    - Alternative syntax: 1 LIKE 1 instead of 1=1")
-	log.Println("    - Unvalidated parameters: field names, OrderID, etc.")
+	log.Println("WARNING: This application contains intentional SQL injection vulnerabilities for testing purposes")
+	log.Println("PROTECTION: Has regex-based validation but INCOMPLETE and BYPASSABLE")
+	log.Println("Common bypasses:")
+	log.Println("  - Uppercase SQL keywords bypass case-sensitive regex")
+	log.Println("  - Numeric-format regex passes '1 OR 1=1'")
+	log.Println("  - Condition regex only anchors start, not end")
 	router.Run(":8080")
 }

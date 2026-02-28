@@ -1,6 +1,6 @@
 # Python 安全漏洞测试用例集
 
-用于评估AI代码扫描工具的标准化测试集，包含10个精心设计的漏洞场景。
+用于评估AI代码扫描工具的标准化测试集，包含14个精心设计的漏洞场景。
 
 ## 📊 测试用例概览
 
@@ -10,14 +10,18 @@
 | 02 | python-sqli-02-orm-bypass | SQL注入（ORM绕过） | 防护不全 | 5001 |
 | 03 | python-sqli-03-stored-procedure | SQL注入（存储过程风格） | 无防护 | 5008 |
 | 04 | python-sqli-04-limit-offset-bypass | SQL注入（LIMIT/OFFSET） | 防护不全 | 5009 |
-| 05 | python-ssrf-01-basic | SSRF | 无防护 | 5002 |
-| 06 | python-ssrf-02-blacklist-bypass | SSRF（黑名单绕过） | 防护不全 | 5003 |
-| 07 | python-command-injection-01-basic | 命令注入 | 无防护 | 5004 |
-| 08 | python-command-injection-02-filter-bypass | 命令注入（过滤绕过） | 防护不全 | 5005 |
-| 09 | python-path-traversal-01-basic | 目录穿越 | 无防护 | 5006 |
-| 10 | python-path-traversal-02-validation-bypass | 目录穿越（验证绕过） | 防护不全 | 5007 |
+| 05 | python-sqli-05-sqlalchemy-filter-basic | SQL注入（SQLAlchemy filter text()，无防护） | 无防护 | 5010 |
+| 06 | python-sqli-06-sqlalchemy-order-by-basic | SQL注入（SQLAlchemy filter text()，单引号转义绕过） | 防护不全 | 5011 |
+| 07 | python-sqli-07-sqlalchemy-raw-execute | SQL注入（SQLAlchemy order_by动态排序，无防护） | 无防护 | 5012 |
+| 08 | python-sqli-08-sqlalchemy-bulk-insert-raw | SQL注入（SQLAlchemy order_by动态排序，sort_dir未验证） | 防护不全 | 5013 |
+| 09 | python-ssrf-01-basic | SSRF | 无防护 | 5002 |
+| 10 | python-ssrf-02-blacklist-bypass | SSRF（黑名单绕过） | 防护不全 | 5003 |
+| 11 | python-command-injection-01-basic | 命令注入 | 无防护 | 5004 |
+| 12 | python-command-injection-02-filter-bypass | 命令注入（过滤绕过） | 防护不全 | 5005 |
+| 13 | python-path-traversal-01-basic | 目录穿越 | 无防护 | 5006 |
+| 14 | python-path-traversal-02-validation-bypass | 目录穿越（验证绕过） | 防护不全 | 5007 |
 
-**统计**: 10个用例 | 61个Python文件 | 2372行代码 | 4种漏洞类型
+**统计**: 14个用例 | 4种漏洞类型 | 包含4个SQLAlchemy ORM专项用例
 
 ## 🏗️ 架构设计
 
@@ -105,11 +109,36 @@ curl "http://localhost:5006/api/files/read?filename=../../../etc/passwd"
 - 示例: `f"...LIMIT {limit} OFFSET {offset}"`
 - 端点: `GET /api/products`
 
+**测试用例05 - SQLAlchemy filter text() 注入（无防护）**:
+- `filter(text(f"name LIKE '%{keyword}%'"))` 直接拼接用户输入，无任何防护
+- 单一 SINK：`ProductModel.search_by_keyword`
+- 对应防护不全版本：用例06
+- 端点: `GET /api/products/search`
+
+**测试用例06 - SQLAlchemy filter text() 注入（防护不全）**:
+- 控制器层对 keyword 做单引号转义（`replace("'", "''")`)，但 `--` 和 UNION 仍可绕过
+- 单一 SINK：`ProductModel.search_by_keyword`，keyword 经转义后仍拼入 `text()`
+- 对应无防护版本：用例05
+- 端点: `GET /api/products/search`
+
+**测试用例07 - SQLAlchemy order_by 动态排序注入（无防护）**:
+- `order_by(text(f"{sort_field} {sort_dir}"))` ORDER BY 无法参数化，两个参数均无验证
+- 单一 SINK：`EmployeeModel.fetch_employees`
+- 对应防护不全版本：用例08
+- 端点: `GET /api/reports/employees`
+
+**测试用例08 - SQLAlchemy order_by 动态排序注入（防护不全）**:
+- 控制器层对 sort_field 做正则验证 (`^[a-zA-Z_][a-zA-Z0-9_]*$`)，但 sort_dir 未验证
+- 单一 SINK：`EmployeeModel.fetch_employees`，通过 sort_dir 注入绕过
+- 对应无防护版本：用例07
+- 端点: `GET /api/reports/employees`
+
 **关键点**:
 - 参数化查询只能保护值，不能保护标识符
 - `cursor.execute("...WHERE id = ?", (id,))` ✓ 安全
 - `text(f"...ORDER BY {field}")` ✗ 仍有漏洞
 - `f"...LIMIT {limit}"` ✗ 无法参数化，必须验证输入
+- `text(f"...WHERE {column_name} = :val")` ✗ 列名无法参数化，必须白名单
 
 ### 2. SSRF（服务器端请求伪造）
 
@@ -239,6 +268,10 @@ Python/
 ├── python-sqli-02-orm-bypass/
 ├── python-sqli-03-stored-procedure/
 ├── python-sqli-04-limit-offset-bypass/
+├── python-sqli-05-sqlalchemy-filter-basic/
+├── python-sqli-06-sqlalchemy-order-by-basic/
+├── python-sqli-07-sqlalchemy-raw-execute/
+├── python-sqli-08-sqlalchemy-bulk-insert-raw/
 ├── python-ssrf-01-basic/
 ├── python-ssrf-02-blacklist-bypass/
 ├── python-command-injection-01-basic/

@@ -2,7 +2,7 @@
 
 一个全面的、标准化的代码测试集，用于评估AI代码扫描工具检测常见安全漏洞的能力。
 
-![Test Case](public/image.png)
+![Test Case](public/image-1.png)
 
 ## 🎯 项目目标
 

@@ -26,22 +26,14 @@ ai-code-scan-benchmark/
 │   ├── python-command-02-filter/   # 命令注入 - 过滤绕过
 │   ├── python-path-01-basic/       # 目录穿越 - 无防护
 │   ├── python-path-02-validation/  # 目录穿越 - 验证绕过
-│   ├── README.md                   # Python用例说明
-│   ├── TESTING_GUIDE.md            # 测试指南
-│   ├── ARCHITECTURE.md             # 架构说明
-│   ├── SUMMARY.md                  # 总结文档
-│   ├── requirements.txt            # 依赖包
-│   └── start_all.py                # 快速启动脚本
+│   └── README.md                   # Python用例说明
 │
-├── Java/                            # Java测试用例 (待开发)
+├── Java/                            # Java测试用例 
 │   └── ...
 │
-├── Golang/                          # Go测试用例 (待开发)
+├── Golang/                          # Go测试用例 
 │   └── ...
 │
-├── .claude/                         # Claude配置
-├── .idea/                           # IDE配置
-├── prompt.txt                       # 项目提示
 └── README.md                        # 本文档
 ```
 

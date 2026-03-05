@@ -1,0 +1,8 @@
+	srv := &http.Server{
+		Addr:    ":8080",
+		Handler: r,
+	}
+	if err := srv.ListenAndServe(); err != nil {
+		log.Fatalf("server error: %v", err)
+	}
+}

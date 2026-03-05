@@ -115,6 +115,12 @@ your-scanner --target ./Python
 - 漏洞函数上下文：xx
 - ...
 
+### 用例对应的目录
+sqli -> A
+command-injection -> B
+path-traversal -> C
+ssrf -> D
+
 ## 🗺️ 路线图
 
 ### v1.0 (当前版本)
@@ -136,6 +142,6 @@ your-scanner --target ./Python
 
 **版本**: v1.0
 **最后更新**: 2026-02-28
-**维护者**: 应用安全小分队 cyberchen、brightli、lukehu、evangan
+**维护者**: 应用安全小分队
 
 如果这个项目对你有帮助，请给我们一个 ⭐️ Star！

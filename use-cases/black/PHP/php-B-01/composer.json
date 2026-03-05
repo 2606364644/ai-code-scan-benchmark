@@ -1,0 +1,16 @@
+{
+    "name": "benchmark/php-B-01",
+    "description": "PHP Web Service 01",
+    "type": "project",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

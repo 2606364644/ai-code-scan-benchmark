@@ -1,3 +1,26 @@
+package repos
+
+import (
+	"context"
+	"strings"
+
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/enum"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/helper/logger"
+	query2 "github.com/esop-micro/foreign-exchange-biz-svr/internal/app/helper/query"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/infra/repos/db_client"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/db/web_esop2"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/dto"
+	"github.com/infra/frpc/pkg/errors"
+	"github.com/infra/frpc/pkg/log"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/integrated-crm/db_util"
+)
+
+type ForeignExchangeTaskDetail struct {
+	BaseRepos
+	store db_client.DBStoreInterface
+}
+
 func (f *ForeignExchangeTaskDetail) GetTaskIdList(ctx context.Context, query *dto.TaskDetailQuery) (list []uint32, err error) {
 	selector, err := f.buildDbByQuery(ctx, query)
 	if err != nil {

@@ -5,21 +5,20 @@ import (
 	"strings"
 	"time"
 
+	"github.com/esop-golang/report"
+	"github.com/esop-micro/grant-biz-svr/internal/app/contract/dto"
+	"github.com/esop-micro/grant-biz-svr/internal/app/entity/is_nso_entity"
+	"github.com/esop-micro/grant-biz-svr/internal/app/helper/logger"
+	"github.com/esop-micro/grant-biz-svr/internal/app/infra/repos"
+	"github.com/esop-micro/grant-biz-svr/internal/app/model/db/web_esop2"
+	pb "github.com/esop-micro/grant-biz-svr/internal/app/pb/employee_pb"
+	"github.com/infra/frpc/pkg/log"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
 	"github.com/shopspring/decimal"
-	"gitlab.futunn.com/esop-golang/report"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/contract/dto"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/entity/is_nso_entity"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/helper/logger"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/infra/repos"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/model/db/web_esop2"
-	pb "gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/pb/employee_pb"
-	"gitlab.futunn.com/infra/frpc/pkg/log"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
 	gorm2 "gorm.io/gorm"
 )
 
 type IncentiveIsoNosLogic interface {
-
 	QueryIsoNso(ctx context.Context, param *dto.IsoQueryParam) ([]*is_nso_entity.IsoNsoEntity, error)
 
 	CheckEmployeeTaxResidency(ctx context.Context, employeeIds []int32) ([]*pb.Employee, []int32, []int32, error)

@@ -4,17 +4,17 @@ import (
 	"context"
 	"fmt"
 
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/enum"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/config"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/log"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/slice"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/infra/adapter/feishu"
-	foa "gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/infra/adapter/ftoa"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/infra/repos"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/logic/nss_task"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/logic/task"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/model/dto"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/worker/cron/base"
+	"github.com/institution/ins_due_diligence_svr/internal/app/enum"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/config"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/log"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/slice"
+	"github.com/institution/ins_due_diligence_svr/internal/app/infra/adapter/feishu"
+	foa "github.com/institution/ins_due_diligence_svr/internal/app/infra/adapter/ftoa"
+	"github.com/institution/ins_due_diligence_svr/internal/app/infra/repos"
+	"github.com/institution/ins_due_diligence_svr/internal/app/logic/nss_task"
+	"github.com/institution/ins_due_diligence_svr/internal/app/logic/task"
+	"github.com/institution/ins_due_diligence_svr/internal/app/model/dto"
+	"github.com/institution/ins_due_diligence_svr/internal/app/worker/cron/base"
 )
 
 type CaseMonitor struct {

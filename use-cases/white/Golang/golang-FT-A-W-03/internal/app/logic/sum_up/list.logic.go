@@ -4,13 +4,13 @@ import (
 	"context"
 	"strings"
 
-	"gitlab.futunn.com/esop-golang/middleware"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/entity/task_ety"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/infra/adapter"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/infra/repos"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/logic"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/dto"
-	"gitlab.futunn.com/infra/frpc/pkg/log"
+	"github.com/esop-golang/middleware"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/entity/task_ety"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/infra/adapter"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/infra/repos"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/logic"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/dto"
+	"github.com/infra/frpc/pkg/log"
 )
 
 type SumUpListLogic struct {
@@ -29,16 +29,16 @@ type SumUpListLogic struct {
 	trans                 logic.TransactionController
 }
 
-func (l *SumUpListLogic) Futu5TaskListSum(ctx context.Context, reqParams *dto.Futu5TaskListReq) (result dto.Futu5TaskListSumItem, err error) {
+func (l *SumUpListLogic) Github5TaskListSum(ctx context.Context, reqParams *dto.Github5TaskListReq) (result dto.Github5TaskListSumItem, err error) {
 	companyId := uint32(middleware.GetCompanyIdFromCtx(ctx))
 	company, err := l.companyAdapter.GetCompany(ctx, companyId)
 	if err != nil {
-		log.Warn(ctx, "Futu5TaskListGetCompanyError", log.Uint32("companyId", companyId), log.ErrorField(err))
+		log.Warn(ctx, "Github5TaskListGetCompanyError", log.Uint32("companyId", companyId), log.ErrorField(err))
 		return
 	}
 	currentEmployee, err := l.employeeAdapter.GetByUid(ctx, reqParams.Uid)
 	if err != nil {
-		log.Warn(ctx, "Futu5TaskListGetByUidError", log.String("uid", reqParams.Uid), log.ErrorField(err))
+		log.Warn(ctx, "Github5TaskListGetByUidError", log.String("uid", reqParams.Uid), log.ErrorField(err))
 		return
 	}
 	marketType := int(company.MarketType)
@@ -77,7 +77,7 @@ func (l *SumUpListLogic) Futu5TaskListSum(ctx context.Context, reqParams *dto.Fu
 		}), log.ErrorField(err))
 		return
 	}
-	result = dto.Futu5TaskListSumItem{
+	result = dto.Github5TaskListSumItem{
 		Unsubmit:           sumInfo.UNSUBMIT.Add(sumInfo.PRESUBMIT).StringFixed(2),
 		Pending:            sumInfo.PENDING.StringFixed(2),
 		Success:            sumInfo.SUCCESS.StringFixed(2),

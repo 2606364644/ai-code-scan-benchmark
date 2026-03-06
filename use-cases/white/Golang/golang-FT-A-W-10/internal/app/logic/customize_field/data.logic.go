@@ -7,14 +7,14 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	custom_validator "gitlab.futunn.com/esop-golang/custom-validator"
-	"gitlab.futunn.com/esop-golang/report"
-	"gitlab.futunn.com/esop-micro/customize-field-svr/internal/app/entity"
-	"gitlab.futunn.com/esop-micro/customize-field-svr/internal/app/enum"
-	"gitlab.futunn.com/esop-micro/customize-field-svr/internal/app/errors"
-	"gitlab.futunn.com/esop-micro/customize-field-svr/internal/app/helper/logger"
-	"gitlab.futunn.com/esop-micro/customize-field-svr/internal/app/helper/util"
-	"gitlab.futunn.com/infra/frpc/pkg/log"
+	custom_validator "github.com/esop-golang/custom-validator"
+	"github.com/esop-golang/report"
+	"github.com/esop-micro/customize-field/internal/app/entity"
+	"github.com/esop-micro/customize-field/internal/app/enum"
+	"github.com/esop-micro/customize-field/internal/app/errors"
+	"github.com/esop-micro/customize-field/internal/app/helper/logger"
+	"github.com/esop-micro/customize-field/internal/app/helper/util"
+	"github.com/infra/frpc/pkg/log"
 )
 
 type DataLogic struct {

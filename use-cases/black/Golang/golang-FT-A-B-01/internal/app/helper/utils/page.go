@@ -3,9 +3,9 @@ package utils
 import (
 	"fmt"
 
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/enum"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/model/dto"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/institution/ins_due_diligence_svr/internal/app/enum"
+	"github.com/institution/ins_due_diligence_svr/internal/app/model/dto"
 )
 
 func GetPaginator(pageNum, pageSize, total int64) *dto.Page {

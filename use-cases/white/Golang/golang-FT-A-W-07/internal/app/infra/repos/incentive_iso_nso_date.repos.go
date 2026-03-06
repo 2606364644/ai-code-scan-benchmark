@@ -4,10 +4,10 @@ import (
 	"context"
 	error2 "errors"
 
+	"github.com/esop-micro/grant-biz-svr/internal/app/enum"
+	"github.com/esop-micro/grant-biz-svr/internal/app/model/db/web_esop2"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
 	"github.com/shopspring/decimal"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/enum"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/model/db/web_esop2"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
 )
 
 type IncentiveIsoNsoDataRepos interface {

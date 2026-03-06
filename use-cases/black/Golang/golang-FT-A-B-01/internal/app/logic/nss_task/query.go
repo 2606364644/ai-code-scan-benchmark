@@ -5,25 +5,24 @@ import (
 	"fmt"
 	"time"
 
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/env"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/str"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/env"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/str"
 
+	"github.com/esop-golang/common_helper/common/orm"
+	"github.com/esop-golang/translator/pkg/i18n"
+	"github.com/esop-golang/util_basic/xslice"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/institution/ins_due_diligence_svr/internal/app/enum"
+	"github.com/institution/ins_due_diligence_svr/internal/app/errors"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/log"
+	"github.com/institution/ins_due_diligence_svr/internal/app/infra/mysql"
+	"github.com/institution/ins_due_diligence_svr/internal/app/infra/repos"
+	"github.com/institution/ins_due_diligence_svr/internal/app/model/db/ins_due_diligence"
+	"github.com/institution/ins_due_diligence_svr/internal/app/model/dto"
 	"github.com/jinzhu/copier"
-	"gitlab.futunn.com/esop-golang/common_helper/common/orm"
-	"gitlab.futunn.com/esop-golang/translator/pkg/i18n"
-	"gitlab.futunn.com/esop-golang/util_basic/xslice"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/enum"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/errors"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/log"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/infra/mysql"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/infra/repos"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/model/db/ins_due_diligence"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/model/dto"
 )
 
 type QueryLogic interface {
-
 	GetNssTasksByWcStatus(ctx context.Context, taskId uint32, wcStatus []string) (tasks []dto.NssTask, err error)
 
 	GetById(ctx context.Context, id int64) (*dto.NssTask, error)

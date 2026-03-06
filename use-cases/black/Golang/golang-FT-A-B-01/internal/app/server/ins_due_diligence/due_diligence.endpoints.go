@@ -1,5 +1,3 @@
-
-
 package ins_due_diligence
 
 import (
@@ -7,12 +5,12 @@ import (
 
 	endpoint "github.com/go-kit/kit/endpoint"
 	proto "github.com/golang/protobuf/proto"
-	_ "gitlab.futunn.com/golang/srpc"
-	chain "gitlab.futunn.com/infra/frpc/pkg/middleware/chain"
-	_ "gitlab.futunn.com/infra/template/protoc-gen-validate/validate"
-	_ "gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/pb/ins_due_diligence_enum_pb"
-	pb "gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/pb/ins_due_diligence_pb"
-	service "gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/service/ins_due_diligence"
+	_ "github.com/golang/srpc"
+	chain "github.com/infra/frpc/pkg/middleware/chain"
+	_ "github.com/infra/template/protoc-gen-validate/validate"
+	_ "github.com/institution/ins_due_diligence_svr/internal/app/pb/ins_due_diligence_enum_pb"
+	pb "github.com/institution/ins_due_diligence_svr/internal/app/pb/ins_due_diligence_pb"
+	service "github.com/institution/ins_due_diligence_svr/internal/app/service/ins_due_diligence"
 )
 
 var _ = pb.PH

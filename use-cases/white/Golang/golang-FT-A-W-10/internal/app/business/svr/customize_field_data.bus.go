@@ -3,9 +3,9 @@ package svr
 import (
 	"context"
 
-	"gitlab.futunn.com/esop-micro/customize-field-svr/internal/app/entity"
-	"gitlab.futunn.com/esop-micro/customize-field-svr/internal/app/logic/customize_field"
-	pb "gitlab.futunn.com/esop-micro/customize-field-svr/internal/app/pb/customize_field_pb"
+	"github.com/esop-micro/customize-field-svr/internal/app/entity"
+	"github.com/esop-micro/customize-field-svr/internal/app/logic/customize_field"
+	pb "github.com/esop-micro/customize-field-svr/internal/app/pb/customize_field_pb"
 	"gorm.io/gorm"
 )
 

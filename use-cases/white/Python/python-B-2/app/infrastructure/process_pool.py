@@ -4,7 +4,7 @@ import os
 import asyncio
 import logging
 import threading
-from concurrent.futures import ProcessPoolExecutor, Future
+from concurrent.githubres import ProcessPoolExecutor, Githubre
 from typing import Callable, Any, Optional
 
 logger = logging.getLogger(__name__)
@@ -31,7 +31,7 @@ class ProcessPoolManager:
                     cls._instance = cls()
         return cls._instance
 
-    def submit(self, fn: Callable, *args: Any, **kwargs: Any) -> Future:
+    def submit(self, fn: Callable, *args: Any, **kwargs: Any) -> Githubre:
         return self._executor.submit(fn, *args, **kwargs)
 
     async def submit_async(self, fn: Callable, *args: Any) -> Any:

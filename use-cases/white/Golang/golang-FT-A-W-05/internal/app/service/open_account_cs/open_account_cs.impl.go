@@ -1,18 +1,16 @@
-
-
 package open_account_cs
 
 import (
 	"context"
 
+	pb "github.com/artifact-go/ca_open_account_service_cs/pb/openaccountcs"
+	_ "github.com/artifact-go/common/individual_form/individualform"
 	"github.com/golang/protobuf/proto"
-	pb "gitlab.futunn.com/artifact-go/ca_open_account_service_cs/pb/openaccountcs"
-	_ "gitlab.futunn.com/artifact-go/common/individual_form/individualform"
-	_ "gitlab.futunn.com/golang/srpc"
+	_ "github.com/golang/srpc"
 
-	"gitlab.futunn.com/web-canada-team/services/ca_open_account_service/internal/app/biz/domain/rejection"
-	"gitlab.futunn.com/web-canada-team/services/ca_open_account_service/internal/app/biz/logic/logic_open_account_cs"
-	"gitlab.futunn.com/web-canada-team/services/ca_open_account_service/internal/app/repo/db_repo"
+	"github.com/web-canada-team/services/ca_open_account_service/internal/app/biz/domain/rejection"
+	"github.com/web-canada-team/services/ca_open_account_service/internal/app/biz/logic/logic_open_account_cs"
+	"github.com/web-canada-team/services/ca_open_account_service/internal/app/repo/db_repo"
 )
 
 const _ = proto.ProtoPackageIsVersion3

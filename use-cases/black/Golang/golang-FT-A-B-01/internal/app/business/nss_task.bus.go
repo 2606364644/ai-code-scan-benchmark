@@ -5,17 +5,17 @@ import (
 	"encoding/json"
 	"sync"
 
-	"gitlab.futunn.com/infra/frpc/pkg/goroutinepool"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/enum"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/errors"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/env"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/log"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/utils"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/infra/adapter/world_check"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/infra/repos"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/logic/nss_task"
-	db_model "gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/model/db/ins_due_diligence"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/model/dto"
+	"github.com/infra/frpc/pkg/goroutinepool"
+	"github.com/institution/ins_due_diligence_svr/internal/app/enum"
+	"github.com/institution/ins_due_diligence_svr/internal/app/errors"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/env"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/log"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/utils"
+	"github.com/institution/ins_due_diligence_svr/internal/app/infra/adapter/world_check"
+	"github.com/institution/ins_due_diligence_svr/internal/app/infra/repos"
+	"github.com/institution/ins_due_diligence_svr/internal/app/logic/nss_task"
+	db_model "github.com/institution/ins_due_diligence_svr/internal/app/model/db/ins_due_diligence"
+	"github.com/institution/ins_due_diligence_svr/internal/app/model/dto"
 )
 
 type NssTaskBus struct {

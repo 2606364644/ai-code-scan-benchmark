@@ -1,13 +1,13 @@
 package kafka
 
 import (
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/client/feishu"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/dao"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/worker/kafka/common"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/worker/kafka/consumer"
-	"gitlab.futunn.com/infra/frpc/pkg"
-	"gitlab.futunn.com/infra/frpc/pkg/errors"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/mq/kafka"
+	"github.com/efficiency/dev_workflow/internal/app/client/feishu"
+	"github.com/efficiency/dev_workflow/internal/app/dao"
+	"github.com/efficiency/dev_workflow/internal/app/worker/kafka/common"
+	"github.com/efficiency/dev_workflow/internal/app/worker/kafka/consumer"
+	"github.com/infra/frpc/pkg"
+	"github.com/infra/frpc/pkg/errors"
+	"github.com/infra/frpc/pkg/thirdparty/mq/kafka"
 )
 
 func init() {

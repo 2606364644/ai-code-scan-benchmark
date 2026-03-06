@@ -7,9 +7,9 @@ import (
 
 	"github.com/go-kit/kit/endpoint"
 	"github.com/go-sql-driver/mysql"
-	"gitlab.futunn.com/infra/frpc/pkg/log"
-	"gitlab.futunn.com/infra/frpc/pkg/middleware"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/infra/frpc/pkg/log"
+	"github.com/infra/frpc/pkg/middleware"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
 )
 
 func init() {

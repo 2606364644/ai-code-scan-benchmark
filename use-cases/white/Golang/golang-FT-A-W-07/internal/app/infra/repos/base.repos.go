@@ -5,15 +5,15 @@ import (
 	"reflect"
 	"time"
 
+	"github.com/esop-golang/common_helper/common/enum/code"
+	"github.com/esop-golang/common_helper/common/enum/constant"
+	"github.com/esop-golang/middleware"
+	"github.com/esop-golang/middleware/register"
+	"github.com/esop-golang/sql_trace/consumers"
+	"github.com/esop-micro/grant-biz-svr/internal/app/enum"
 	"github.com/gogf/gf/container/gset"
-	"gitlab.futunn.com/esop-golang/common_helper/common/enum/code"
-	"gitlab.futunn.com/esop-golang/common_helper/common/enum/constant"
-	"gitlab.futunn.com/esop-golang/middleware"
-	"gitlab.futunn.com/esop-golang/middleware/register"
-	"gitlab.futunn.com/esop-golang/sql_trace/consumers"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/enum"
-	"gitlab.futunn.com/infra/frpc/pkg/errors"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/infra/frpc/pkg/errors"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
 )
 
 type BaseRepos struct{}

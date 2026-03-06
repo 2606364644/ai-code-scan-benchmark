@@ -8,18 +8,18 @@ import (
 	"time"
 
 	"github.com/Shopify/sarama"
+	"github.com/efficiency/dev_workflow/internal/app/client/feishu"
+	"github.com/efficiency/dev_workflow/internal/app/client/feishu_message"
+	"github.com/efficiency/dev_workflow/internal/app/dao"
+	"github.com/efficiency/dev_workflow/internal/app/dao/gen"
+	"github.com/efficiency/dev_workflow/internal/app/logic"
+	"github.com/efficiency/dev_workflow/internal/app/model"
+	"github.com/efficiency/dev_workflow/internal/app/worker/kafka/common"
+	"github.com/efficiency/dev_workflow/internal/utils"
+	fsvcbase "github.com/efficiency/fsvc_common/base"
+	"github.com/infra/frpc/pkg/log"
 	"github.com/larksuite/project-oapi-sdk-golang/v2/service/workitem"
 	"github.com/samber/lo"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/client/feishu"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/client/feishu_message"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/dao"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/dao/gen"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/logic"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/model"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/worker/kafka/common"
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/utils"
-	fsvcbase "gitlab.futunn.com/efficiency/fsvc_common/base"
-	"gitlab.futunn.com/infra/frpc/pkg/log"
 )
 
 type FeishuWorkItemChangeConsumer struct {
@@ -47,7 +47,7 @@ func (c *FeishuWorkItemChangeConsumer) HandleMsg(ctx context.Context, session sa
 		return fsvcbase.InternalDataFormatErr.New(errMsg)
 	}
 	if msg.EventType == 1002 {
-		
+
 		if delErr := c.workItemDao.UpdateByWorkItemInfo(ctx, nil, msg.ProjectKey, msg.WorkItemTypeKey, uint64(msg.WorkItemId), map[string]interface{}{
 			"status": "已删除",
 		}); delErr != nil {

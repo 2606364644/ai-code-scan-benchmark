@@ -3,35 +3,17 @@ package task_ety
 import (
 	"context"
 
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/enum"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/helper/query"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/infra/repos"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/db/web_esop2"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/dto"
 	"github.com/golang/protobuf/proto"
 	"github.com/shopspring/decimal"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/enum"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/helper/query"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/infra/repos"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/db/web_esop2"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/dto"
 )
 
 type TaskDetailReadWriter interface {
-	FetchTaskDetails(ctx context.Context, query *dto.TaskDetailQuery) ([]*web_esop2.ForeignExchangeTaskDetail, int64, error)
-	FetchTaskDetailsWithOutDecrypt(ctx context.Context, query *dto.TaskDetailQuery, fields []string) (list []*web_esop2.ForeignExchangeTaskDetail, total int64, err error)
-	FetchTaskDetailSumList(ctx context.Context, query *dto.TaskDetailQuery) (list []*dto.TaskDetailStatistical, err error)
 	GetTaskIdList(ctx context.Context, query *dto.TaskDetailQuery) (list []uint32, err error)
-	GetTransferTaxGroupBySumUpId(ctx context.Context, sumUpIds []uint32) ([]*web_esop2.ForeignExchangeTaskDetail, error)
-	GetNotTransferTaxTaskList(ctx context.Context, sumUpIds []uint32) ([]*web_esop2.ForeignExchangeTaskDetail, error)
-	Count(ctx context.Context, query *dto.TaskDetailQuery) (int64, error)
-	Exists(ctx context.Context, query *dto.TaskDetailQuery) (bool, error)
-	Create(ctx context.Context, task *web_esop2.ForeignExchangeTaskDetail) error
-	GetOne(ctx context.Context, query *dto.TaskDetailQuery) (*web_esop2.ForeignExchangeTaskDetail, error)
-	GetOneWithOutDecrypt(ctx context.Context, query *dto.TaskDetailQuery) (*web_esop2.ForeignExchangeTaskDetail, error)
-	GetOneById(ctx context.Context, id int32) (*web_esop2.ForeignExchangeTaskDetail, error)
-	Update(ctx context.Context, companyId int32, taskId uint32, status string, updateData map[string]interface{}) (int64, error)
-	UpdateCurrency(ctx context.Context, companyId int32, employeeId int32, taskId int32, currency string) (int64, error)
-	UpdateStatusWithIds(ctx context.Context, companyId int32, taskIds []int32, oldStatus, newStatus string) (int64, error)
-	UpdateStatusWithSumUpIds(ctx context.Context, companyId int32, taskIds []uint32, data map[string]interface{}) (int64, error)
-	GetEmployeeCountAndTaskCount(ctx context.Context, query *dto.TaskDetailQuery) (data *dto.TaskSum, err error)
-	GetSum(ctx context.Context, query *dto.TaskDetailQuery) (data *dto.TaskSum, err error)
-	GetTaskListWhitTaskNoListUnDecrypt(ctx context.Context, taskNoList []string, columns []string) ([]*web_esop2.ForeignExchangeTaskDetail, error)
 }
 
 type TaskDetail struct {

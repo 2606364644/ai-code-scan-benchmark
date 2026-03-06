@@ -1,10 +1,10 @@
 package db_repo
 
 import (
-	"gitlab.futunn.com/calibs/go_common_biz/libs/errorx"
-	"gitlab.futunn.com/calibs/go_common_biz/libs/log_reporter"
+	"github.com/calibs/go_common_biz/libs/errorx"
+	"github.com/calibs/go_common_biz/libs/log_reporter"
 
-	"gitlab.futunn.com/web-canada-team/services/ca_open_account_service/internal/app/repo/db_model/open_account"
+	"github.com/web-canada-team/services/ca_open_account_service/internal/app/repo/db_model/open_account"
 )
 
 func (rc *Repo) GetRejectionReasons(stage string, action string) ([]open_account.RejectionReason, error) {

@@ -1,10 +1,10 @@
 package rmq
 
 import (
-	"gitlab.futunn.com/esop-golang/rmq-guard/pkg/rmq"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/logic/iso_nso/iso_nso_event"
-	"gitlab.futunn.com/esop-micro/grant-biz-svr/internal/app/worker/rmq/iso_nso"
-	layerRmq "gitlab.futunn.com/infra/frpc/pkg/thirdparty/mq/rmq"
+	"github.com/esop-golang/rmq-guard/pkg/rmq"
+	"github.com/esop-micro/grant-biz-svr/internal/app/logic/iso_nso/iso_nso_event"
+	"github.com/esop-micro/grant-biz-svr/internal/app/worker/rmq/iso_nso"
+	layerRmq "github.com/infra/frpc/pkg/thirdparty/mq/rmq"
 )
 
 func init() {

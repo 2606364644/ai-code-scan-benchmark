@@ -3,17 +3,17 @@ package adapter
 import (
 	"context"
 
-	"gitlab.futunn.com/css_group/soa_std_data_query/internal/app/error_util"
+	"github.com/css_group/soa_std_data_query/internal/app/error_util"
 
+	"github.com/infra/frpc/pkg/log"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
 	"github.com/samber/lo"
-	"gitlab.futunn.com/infra/frpc/pkg/log"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
 
-	pb "gitlab.futunn.com/css_group/soa_std_data_query/internal/app/pb/soa_std_data_pb"
-	"gitlab.futunn.com/infra/frpc/pkg/errors"
+	pb "github.com/css_group/soa_std_data_query/internal/app/pb/soa_std_data_pb"
+	"github.com/infra/frpc/pkg/errors"
 
-	"gitlab.futunn.com/css_group/soa_std_data_query/internal/app/model/db/base"
-	"gitlab.futunn.com/css_group/soa_std_data_query/internal/app/model/db/std_data_mng"
+	"github.com/css_group/soa_std_data_query/internal/app/model/db/base"
+	"github.com/css_group/soa_std_data_query/internal/app/model/db/std_data_mng"
 )
 
 type dbStdDataMng struct{}

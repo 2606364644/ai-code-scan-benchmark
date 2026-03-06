@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"log"
 
+	"github.com/infra/frpc/pkg/env"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
 	"github.com/spf13/cobra"
-	"gitlab.futunn.com/infra/frpc/pkg/env"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
-	commands "gitlab.futunn.com/web-canada-team/services/ca_open_account_service/internal/app/biz/logic/console_commond"
+	commands "github.com/web-canada-team/services/ca_open_account_service/internal/app/biz/logic/console_commond"
 )
 
 const (

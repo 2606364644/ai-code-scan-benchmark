@@ -6,10 +6,10 @@ import (
 	"reflect"
 	"strings"
 
-	"gitlab.futunn.com/esop-golang/util_basic/xentity"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/errors"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/log"
+	"github.com/esop-golang/util_basic/xentity"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/institution/ins_due_diligence_svr/internal/app/errors"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/log"
 )
 
 type GetListParam struct {

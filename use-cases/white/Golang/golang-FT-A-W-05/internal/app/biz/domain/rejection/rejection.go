@@ -3,8 +3,8 @@ package rejection
 import (
 	"context"
 
-	"gitlab.futunn.com/web-canada-team/services/ca_open_account_service/internal/app/repo/db_model/open_account"
-	"gitlab.futunn.com/web-canada-team/services/ca_open_account_service/internal/app/repo/db_repo"
+	"github.com/web-canada-team/services/ca_open_account_service/internal/app/repo/db_model/open_account"
+	"github.com/web-canada-team/services/ca_open_account_service/internal/app/repo/db_repo"
 )
 
 type Rejection struct {

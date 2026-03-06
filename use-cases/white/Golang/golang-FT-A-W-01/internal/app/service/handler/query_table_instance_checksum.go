@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/css_group/soa_std_data_query/internal/app/adapter"
+	"github.com/css_group/soa_std_data_query/internal/app/model/db/base"
+	"github.com/css_group/soa_std_data_query/internal/app/model/db/std_data_mng"
+	pb "github.com/css_group/soa_std_data_query/internal/app/pb/soa_std_data_pb"
+	"github.com/css_group/soa_std_data_query/internal/app/utils"
+	"github.com/infra/frpc/pkg/errors"
 	"github.com/shopspring/decimal"
-	"gitlab.futunn.com/css_group/soa_std_data_query/internal/app/adapter"
-	"gitlab.futunn.com/css_group/soa_std_data_query/internal/app/model/db/base"
-	"gitlab.futunn.com/css_group/soa_std_data_query/internal/app/model/db/std_data_mng"
-	pb "gitlab.futunn.com/css_group/soa_std_data_query/internal/app/pb/soa_std_data_pb"
-	"gitlab.futunn.com/css_group/soa_std_data_query/internal/app/utils"
-	"gitlab.futunn.com/infra/frpc/pkg/errors"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -287,7 +287,7 @@ func (impl *QueryTableInstanceChecksumHandlerImpl) QueryTableInstanceChecksum(
 		checksumItems = append(checksumItems, checksum)
 	}
 
-	if request.GetMarket() == int32(pb.Market_FUTURE) {
+	if request.GetMarket() == int32(pb.Market_githubRE) {
 		positionPartitionInfoChecksum, err := GenPositionPartitionInfoChecksum(ctx, &comm)
 		if err != nil {
 			return errors.Wrap(err, "GenPositionPartitionInfoChecksum failed")

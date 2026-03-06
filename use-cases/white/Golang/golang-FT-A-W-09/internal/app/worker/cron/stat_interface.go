@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/institution/test_tool_svr/internal/app/helper/excel"
+	"github.com/institution/test_tool_svr/internal/app/model/db/ins_test_tool"
 	"github.com/shopspring/decimal"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
-	"gitlab.futunn.com/institution/test_tool_svr/internal/app/helper/excel"
-	"gitlab.futunn.com/institution/test_tool_svr/internal/app/model/db/ins_test_tool"
 )
 
 type StatInterface struct {

@@ -4,23 +4,23 @@ import (
 	"context"
 	"math"
 
+	"github.com/esop-golang/middleware"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/enum"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/helper/logger"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/logic/sum_up"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/logic/task"
+	"github.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/dto"
+	pb "github.com/esop-micro/foreign-exchange-biz-svr/internal/app/pb/foreign_exchange_biz_pb"
+	"github.com/infra/frpc/pkg/log"
 	"github.com/jinzhu/copier"
-	"gitlab.futunn.com/esop-golang/middleware"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/enum"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/helper/logger"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/logic/sum_up"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/logic/task"
-	"gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/model/dto"
-	pb "gitlab.futunn.com/esop-micro/foreign-exchange-biz-svr/internal/app/pb/foreign_exchange_biz_pb"
-	"gitlab.futunn.com/infra/frpc/pkg/log"
 )
 
-type Futu5Bus struct {
+type Github5Bus struct {
 	SumUpListLogic *sum_up.SumUpListLogic
 	TaskListLogic  *task.ListLogic
 }
 
-func (b *Futu5Bus) Fut5TaskList(ctx context.Context, request *pb.Futu5ListReq, response *pb.Futu5ListRsp) (err error) {
+func (b *Github5Bus) Fut5TaskList(ctx context.Context, request *pb.Github5ListReq, response *pb.Github5ListRsp) (err error) {
 	companyId := uint32(middleware.GetCompanyIdFromCtx(ctx))
 	uid := middleware.GetNnIdFromCtx(ctx)
 	pageInfo := dto.NewPageInfo(request.GetPageNum(), request.GetPageSize(), true)
@@ -33,7 +33,7 @@ func (b *Futu5Bus) Fut5TaskList(ctx context.Context, request *pb.Futu5ListReq, r
 			enum.TaskDetailStatusSuccess,
 		}
 	}
-	params := &dto.Futu5TaskListReq{
+	params := &dto.Github5TaskListReq{
 		CompanyId:      &companyId,
 		Uid:            uid,
 		Status:         status,
@@ -42,7 +42,7 @@ func (b *Futu5Bus) Fut5TaskList(ctx context.Context, request *pb.Futu5ListReq, r
 		Type:           request.Type,
 		PageInfo:       pageInfo,
 	}
-	taskList, total64, err := b.TaskListLogic.Futu5TaskList(ctx, params)
+	taskList, total64, err := b.TaskListLogic.Github5TaskList(ctx, params)
 	if err != nil {
 		return
 	}
@@ -66,7 +66,7 @@ func (b *Futu5Bus) Fut5TaskList(ctx context.Context, request *pb.Futu5ListReq, r
 	return
 }
 
-func (b *Futu5Bus) Fut5TaskListSum(ctx context.Context, request *pb.Futu5ListSumReq, response *pb.Futu5ListSumRsp) (err error) {
+func (b *Github5Bus) Fut5TaskListSum(ctx context.Context, request *pb.Github5ListSumReq, response *pb.Github5ListSumRsp) (err error) {
 	companyId := uint32(middleware.GetCompanyIdFromCtx(ctx))
 	uid := middleware.GetNnIdFromCtx(ctx)
 	pageInfo := dto.NewPageInfo(0, 0, false)
@@ -79,7 +79,7 @@ func (b *Futu5Bus) Fut5TaskListSum(ctx context.Context, request *pb.Futu5ListSum
 			enum.TaskDetailStatusSuccess,
 		}
 	}
-	params := &dto.Futu5TaskListReq{
+	params := &dto.Github5TaskListReq{
 		CompanyId:      &companyId,
 		Uid:            uid,
 		Status:         status,
@@ -88,9 +88,9 @@ func (b *Futu5Bus) Fut5TaskListSum(ctx context.Context, request *pb.Futu5ListSum
 		Type:           request.Type,
 		PageInfo:       pageInfo,
 	}
-	statistical, err := b.SumUpListLogic.Futu5TaskListSum(ctx, params)
+	statistical, err := b.SumUpListLogic.Github5TaskListSum(ctx, params)
 	if err != nil {
-		log.Warn(ctx, "Futu5TaskListSumError", log.Any("statistical", statistical), log.ErrorField(err))
+		log.Warn(ctx, "Github5TaskListSumError", log.Any("statistical", statistical), log.ErrorField(err))
 		return
 	}
 	response.UNSUBMIT = &statistical.Unsubmit

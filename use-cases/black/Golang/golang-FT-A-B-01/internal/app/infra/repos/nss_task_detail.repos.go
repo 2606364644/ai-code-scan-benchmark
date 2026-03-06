@@ -3,11 +3,11 @@ package repos
 import (
 	"fmt"
 
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/errors"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/helper/utils"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/model/db/ins_due_diligence"
-	"gitlab.futunn.com/institution/ins_due_diligence_svr/internal/app/model/dto"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/institution/ins_due_diligence_svr/internal/app/errors"
+	"github.com/institution/ins_due_diligence_svr/internal/app/helper/utils"
+	"github.com/institution/ins_due_diligence_svr/internal/app/model/db/ins_due_diligence"
+	"github.com/institution/ins_due_diligence_svr/internal/app/model/dto"
 )
 
 type NssTaskDetailRepos struct {

@@ -1,3 +1,25 @@
+package query
+
+import (
+	"fmt"
+	"reflect"
+
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
+)
+
+const (
+	SelectTypeAll = "ALL"
+	SelectTypeIds = "IDS"
+)
+
+// SelectCondition 跨页全选参数
+type SelectCondition struct {
+	SelectType  string   // 类型
+	Ids         []uint32 // 查询ID
+	UnselectIds []uint32 // 排除的ID
+	Total       uint32   // 总量
+}
+
 func HandleCommonSelect(db *gorm.DB, condition interface{}, column string) (*gorm.DB, bool) {
 	elem := reflect.Indirect(reflect.ValueOf(condition))
 	SelectTypeValue := elem.FieldByName("SelectType")

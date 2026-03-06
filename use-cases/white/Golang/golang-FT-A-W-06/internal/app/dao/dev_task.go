@@ -6,11 +6,11 @@ import (
 	"strconv"
 	"strings"
 
-	fsvcbase "gitlab.futunn.com/efficiency/fsvc_common/base"
+	fsvcbase "github.com/efficiency/fsvc_common/base"
 
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/dao/mysql"
+	"github.com/efficiency/dev_workflow/internal/app/dao/mysql"
 
-	"gitlab.futunn.com/efficiency/dev_workflow/internal/app/model"
+	"github.com/efficiency/dev_workflow/internal/app/model"
 )
 
 type DevTaskDao struct {

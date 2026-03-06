@@ -3,9 +3,9 @@ package base
 import (
 	"fmt"
 
-	"gitlab.futunn.com/css_group/soa_std_data_query/internal/app/error_util"
-	"gitlab.futunn.com/infra/frpc/pkg/errors"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/css_group/soa_std_data_query/internal/app/error_util"
+	"github.com/infra/frpc/pkg/errors"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
 )
 
 type SqlArg struct {

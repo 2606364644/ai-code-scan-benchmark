@@ -1,14 +1,12 @@
-
-
 package std_data_mng
 
 import (
 	"context"
 
-	"gitlab.futunn.com/css_group/soa_std_data_query/internal/app/model/db/base"
-	"gitlab.futunn.com/infra/frpc/pkg/log"
-	"gitlab.futunn.com/infra/frpc/pkg/metric"
-	"gitlab.futunn.com/infra/frpc/pkg/thirdparty/db/gorm"
+	"github.com/css_group/soa_std_data_query/internal/app/model/db/base"
+	"github.com/infra/frpc/pkg/log"
+	"github.com/infra/frpc/pkg/metric"
+	"github.com/infra/frpc/pkg/thirdparty/db/gorm"
 )
 
 func (e *BizTypeInfo) TableName() string {

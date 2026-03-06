@@ -3,7 +3,7 @@ package base
 import (
 	"context"
 
-	"gitlab.futunn.com/integrated-crm/db_util"
+	"github.com/integrated-crm/db_util"
 )
 
 type Job struct {

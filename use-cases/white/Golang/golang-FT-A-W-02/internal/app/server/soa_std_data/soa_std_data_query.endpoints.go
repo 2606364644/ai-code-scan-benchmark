@@ -16,6 +16,7 @@ var _ = pb.PH
 const _ = proto.ProtoPackageIsVersion3
 
 type SoaStdDataQueryEndpoint struct {
+	QueryFlowFeeEndpoint       endpoint.Endpoint
 	QueryChangeBizTypeEndpoint endpoint.Endpoint
 }
 
@@ -24,9 +25,20 @@ func NewSoaStdDataQueryEndpoint(svc service.SoaStdDataQuery) SoaStdDataQueryEndp
 	queryChangeBizTypeEndpoint = genQueryChangeBizTypeEndpoint(svc)
 	queryChangeBizTypeEndpoint = chain.ServerFilterChain(queryChangeBizTypeEndpoint)
 
+	var queryFlowFeeEndpoint endpoint.Endpoint
+	queryFlowFeeEndpoint = genQueryFlowFeeEndpoint(svc)
+	queryFlowFeeEndpoint = chain.ServerFilterChain(queryFlowFeeEndpoint)
+
 	return SoaStdDataQueryEndpoint{
+		QueryFlowFeeEndpoint:       queryFlowFeeEndpoint,
 		QueryChangeBizTypeEndpoint: queryChangeBizTypeEndpoint,
 	}
+}
+
+func (s SoaStdDataQueryEndpoint) QueryFlowFee(ctx context.Context, request *pb.FlowFeeReq, response *pb.FlowFeeRsp) error {
+	rsp, err := s.QueryFlowFeeEndpoint(ctx, request)
+	*response = *(rsp.(*pb.FlowFeeRsp))
+	return err
 }
 
 func (s SoaStdDataQueryEndpoint) QueryChangeBizType(ctx context.Context, request *pb.QueryBizTypeReq, response *pb.QueryBizTypeRsp) error {
@@ -40,6 +52,16 @@ func genQueryChangeBizTypeEndpoint(service service.SoaStdDataQuery) endpoint.End
 		req := request.(*pb.QueryBizTypeReq)
 		rsp := &pb.QueryBizTypeRsp{}
 		err = service.QueryChangeBizType(ctx, req, rsp)
+		return rsp, err
+	}
+}
+
+// genQueryFlowFeeEndpoint is to generate a warp endpoint
+func genQueryFlowFeeEndpoint(service service.SoaStdDataQuery) endpoint.Endpoint {
+	return func(ctx context.Context, request interface{}) (response interface{}, err error) {
+		req := request.(*pb.FlowFeeReq)
+		rsp := &pb.FlowFeeRsp{}
+		err = service.QueryFlowFee(ctx, req, rsp)
 		return rsp, err
 	}
 }

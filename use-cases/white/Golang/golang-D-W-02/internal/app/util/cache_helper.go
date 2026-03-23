@@ -1,7 +1,7 @@
 package util
 
 import (
-	"crypto/md5"
+	"crypto/sha256"
 	"fmt"
 	"strings"
 	"time"
@@ -11,7 +11,7 @@ import (
 
 func BuildCacheKey(sourceURL, outputFormat string, quality int) string {
 	raw := fmt.Sprintf("%s|%s|%d", strings.ToLower(sourceURL), outputFormat, quality)
-	hash := md5.Sum([]byte(raw))
+	hash := sha256.Sum256([]byte(raw))
 	return fmt.Sprintf("%x", hash)
 }
 

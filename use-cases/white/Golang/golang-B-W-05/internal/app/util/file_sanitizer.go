@@ -116,3 +116,48 @@ func ClampFileCount(n int) int {
 	}
 	return n
 }
+
+// ValidateSourceDir 验证源目录是否存在目录穿越攻击
+// 基础目录是应用允许的根目录，所有源目录必须在其子树下
+func ValidateSourceDir(sourceDir, baseDir string) error {
+	if sourceDir == "" {
+		return fmt.Errorf("源目录不能为空")
+	}
+
+	// 清理路径
+	cleanSource := filepath.Clean(sourceDir)
+	cleanBase := filepath.Clean(baseDir)
+
+	// 检查是否包含 .. 进行目录穿越
+	if strings.Contains(cleanSource, "..") {
+		return fmt.Errorf("源目录不能包含 .. 路径穿越")
+	}
+
+	// 使用 filepath.Rel 检查相对路径，如果路径以 .. 开头则说明试图穿越到基础目录之外
+	relPath, err := filepath.Rel(cleanBase, cleanSource)
+	if err != nil {
+		return fmt.Errorf("无效的源目录路径: %w", err)
+	}
+
+	if strings.HasPrefix(relPath, "..") {
+		return fmt.Errorf("源目录必须在基础目录 %s 范围内", baseDir)
+	}
+
+	// 确保解析后的绝对路径确实在基础目录下
+	absSource, err := filepath.Abs(cleanSource)
+	if err != nil {
+		return fmt.Errorf("无法解析源目录绝对路径: %w", err)
+	}
+
+	absBase, err := filepath.Abs(cleanBase)
+	if err != nil {
+		return fmt.Errorf("无法解析基础目录绝对路径: %w", err)
+	}
+
+	// 检查 absSource 是否以 absBase 为前缀
+	if !strings.HasPrefix(absSource+string(filepath.Separator), absBase+string(filepath.Separator)) && absSource != absBase {
+		return fmt.Errorf("源目录必须在基础目录 %s 范围内", baseDir)
+	}
+
+	return nil
+}

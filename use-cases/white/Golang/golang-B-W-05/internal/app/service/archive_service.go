@@ -17,13 +17,15 @@ type ArchiveService struct {
 	jobRepo    *repository.ArchiveJobRepository
 	fileRepo   *repository.ArchiveFileRepository
 	outputDir  string
+	baseDir    string // 允许的源目录基础路径
 }
 
-func NewArchiveService(jobRepo *repository.ArchiveJobRepository, fileRepo *repository.ArchiveFileRepository, outputDir string) *ArchiveService {
+func NewArchiveService(jobRepo *repository.ArchiveJobRepository, fileRepo *repository.ArchiveFileRepository, outputDir, baseDir string) *ArchiveService {
 	return &ArchiveService{
 		jobRepo:   jobRepo,
 		fileRepo:  fileRepo,
 		outputDir: outputDir,
+		baseDir:   baseDir,
 	}
 }
 
@@ -31,6 +33,11 @@ func (s *ArchiveService) CreateJob(req *model.CreateArchiveRequest) (*model.Arch
 	format := req.Format
 	if format == "" {
 		format = "zip"
+	}
+
+	// 验证源目录是否存在目录穿越攻击
+	if err := util.ValidateSourceDir(req.SourceDir, s.baseDir); err != nil {
+		return nil, err
 	}
 
 	job := &model.ArchiveJob{
@@ -72,7 +79,8 @@ func (s *ArchiveService) ExecuteJob(jobID uint) (*model.ArchiveJob, error) {
 
 	fileNames := make([]string, 0, len(files))
 	for _, f := range files {
-		fileNames = append(fileNames, f.FileName)
+		cleanName := filepath.Base(f.FileName)
+		fileNames = append(fileNames, cleanName)
 	}
 
 	outputPath := util.BuildArchiveOutputPath(s.outputDir, fmt.Sprintf("%d", job.ID), job.Format)

@@ -74,6 +74,6 @@ class LocalStorage:
         return os.path.getsize(path)
 
     def compute_md5(self, key: str) -> str:
-        
+
         data = self.get_object(key)
-        return hashlib.md5(data).hexdigest()
+        return hashlib.sha256(data).hexdigest()

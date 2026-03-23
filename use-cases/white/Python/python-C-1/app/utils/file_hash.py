@@ -7,7 +7,7 @@ from typing import Callable, Optional
 
 logger = logging.getLogger(__name__)
 
-SUPPORTED_ALGORITHMS = {"sha256", "sha1", "md5", "sha512"}
+SUPPORTED_ALGORITHMS = {"sha256", "sha1", "sha512"}
 
 DEFAULT_CHUNK_SIZE = 8192
 

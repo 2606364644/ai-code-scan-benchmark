@@ -1,17 +1,11 @@
 package util
 
 import (
-	"crypto/md5"
 	"crypto/sha256"
 	"fmt"
 
 	"github.com/example/golang-path-traversal-2/internal/app/model"
 )
-
-func ComputeMD5(data []byte) string {
-	sum := md5.Sum(data)
-	return fmt.Sprintf("%x", sum)
-}
 
 func ComputeSHA256(data []byte) string {
 	sum := sha256.Sum256(data)

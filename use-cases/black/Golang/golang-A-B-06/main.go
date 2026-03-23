@@ -5,6 +5,7 @@ package main
 import (
 	"database/sql"
 	"log"
+	"os"
 
 	"inventory06/internal/engine"
 	"inventory06/internal/handler"
@@ -17,7 +18,10 @@ import (
 )
 
 func main() {
-	dsn := "root:password@tcp(127.0.0.1:3306)/inventory?parseTime=true"
+	dbUser := os.Getenv("DB_USER")
+	dbPasswd := os.Getenv("DB_PASSWORD")
+	dbHost := os.Getenv("DB_HOST")
+	dsn := dbUser + ":" + dbPasswd + "@tcp(" + dbHost + ":3306)/inventory?parseTime=true"
 	db, err := sql.Open("mysql", dsn)
 	if err != nil {
 		log.Fatalf("failed to open db: %v", err)

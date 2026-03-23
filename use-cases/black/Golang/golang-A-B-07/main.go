@@ -5,6 +5,7 @@ package main
 import (
 	"database/sql"
 	"log"
+	"os"
 
 	"cmstag07/internal/handler"
 	"cmstag07/internal/middleware"
@@ -16,7 +17,10 @@ import (
 )
 
 func main() {
-	dsn := "root:password@tcp(127.0.0.1:3306)/cms?parseTime=true"
+	dbUser := os.Getenv("DB_USER")
+	dbPasswd := os.Getenv("DB_PASSWORD")
+	dbHost := os.Getenv("DB_HOST")
+	dsn := dbUser + ":" + dbPasswd + "@tcp(" + dbHost + ":3306)/cms?parseTime=true"
 	db, err := sql.Open("mysql", dsn)
 	if err != nil {
 		log.Fatalf("failed to open db: %v", err)

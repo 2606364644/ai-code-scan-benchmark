@@ -3,6 +3,7 @@ package main
 import (
 	"database/sql"
 	"log"
+	"os"
 	"ecommerceproduct02/internal/handler"
 	"ecommerceproduct02/internal/repository"
 	"ecommerceproduct02/internal/service"
@@ -13,7 +14,11 @@ import (
 )
 
 func main() {
-	db, err := sql.Open("mysql", "root:password@tcp(127.0.0.1:3306)/ecommercedb?charset=utf8mb4&parseTime=True&loc=Local")
+	dbUser := os.Getenv("DB_USER")
+	dbPasswd := os.Getenv("DB_PASSWORD")
+	dbHost := os.Getenv("DB_HOST")
+	dsn := dbUser + ":" + dbPasswd + "@tcp(" + dbHost + ":3306)/ecommercedb?charset=utf8mb4&parseTime=True&loc=Local"
+	db, err := sql.Open("mysql", dsn)
 	if err != nil { log.Fatal("DB connection failed:", err) }
 	defer db.Close()
 
